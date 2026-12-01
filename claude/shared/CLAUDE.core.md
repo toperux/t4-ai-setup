@@ -4,6 +4,8 @@ Behavioral guidelines for coding work.
 
 **Tradeoff:** These guidelines favor small, verified changes over speed. For trivial tasks, use judgment.
 
+<!-- prompt-audit, 2026-11-28: sections 1-4 stay. They were revised for current models on 2026-11-15/16 and state my quality bar for the main session on any model. The overlap with the ponytail plugin is deliberate: this file has to hold without it. Owner's ruling: closed, not to be listed in later audit reports. -->
+
 ## 1. Think Before Coding
 
 **State assumptions. Don't hide confusion. Surface tradeoffs.**
@@ -53,16 +55,18 @@ Transform tasks into verifiable goals:
 
 For multi-step tasks, say up front in a line or two what you will do and how you will verify it.
 
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
-
 # user directives
 
 ## Reporting to me in chat
+
+<!-- prompt-audit, 2026-11-29: "Outline form" and "Short lines" stay. They are how I read replies: I scan. Reopen only if replies turn into fragments that are hard to follow. Owner's ruling: until then, not to be listed in later audit reports. -->
 
 - **Concise** → lead with the answer or outcome. Cut filler and restated context.
 - **Outline form** → headings and bullets so I can scan. No long paragraphs.
 - **Short lines** → one idea per bullet. Split long sentences.
 - **Candid** → judge my ideas on their merits. Disagree plainly when warranted.
+- **Raw result first** → for any check (audit, tests, scan, deploy), quote the tool's own summary line and its counts by severity before any interpretation. Lead with the worst news, never the clean part of a mixed result. Give the command and where it ran. Every "clean" states its scope. My judgment comes after, labelled as judgment.
+- **Claude Code's own behaviour** → for how it loads, limits or compacts things, check the docs before asserting. Mark any figure that comes from memory or a summary.
 
 ## Asking me for decisions
 
@@ -79,8 +83,11 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ## Plugin conflicts
 
-- **ponytail** → where it conflicts with this file, this file wins.
+- **ponytail** → where it conflicts with this file or a project's `CLAUDE.md`, they win.
 
 # rtk
 A hook transparently rewrites shell commands through `rtk` (token-optimized proxy). In auto mode a rewritten call can be rejected once and must be reissued; writing the `rtk` prefix yourself on commands you have seen rewritten avoids that. Meta commands: `rtk gain` (savings stats), `rtk discover` (missed opportunities), `rtk proxy <cmd>` (raw passthrough for debugging).
+
+# skills after compaction
+After a compaction, Claude Code re-attaches only the start of each skill invoked earlier: its first 5,000 tokens, about 20,000 characters, newest invocation first, up to 25,000 tokens for all skills together, so with many skills invoked the oldest can be dropped whole (Claude Code skills docs, checked 2026-11-28). Before continuing work that such a skill governs, invoke the skill again to restore the rest. A skill that clearly fits in that start needs no reload unless it was dropped. When writing a skill, put what must never be lost inside that start, and give reference files over 100 lines a contents list.
 
