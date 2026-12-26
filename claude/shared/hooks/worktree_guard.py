@@ -93,7 +93,8 @@ def main():
         resolved = norm(target, cwd)
         if not any(under(resolved, r) for r in allowed):
             deny("Worktree location not allowed: %s. Create worktrees under "
-                 "%s or %s." % (resolved, allowed[0], allowed[1]))
+                 "%s or %s. Shell variables and ~ are not expanded: give the path "
+                 "literally." % (resolved, allowed[0], allowed[1]))
 
 
 main()

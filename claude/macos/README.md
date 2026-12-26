@@ -57,8 +57,8 @@ with the overlay winning on a collision.
 
 | File | What it does |
 | --- | --- |
-| `shared/CLAUDE.core.md` + `macos/config/CLAUDE.append.md` | Global instructions loaded into every session: think before coding, simplicity first, surgical changes, goal-driven execution. Plus a terse-reporting preference and a macOS note about the BSD userland, bash 3.2, the case-insensitive filesystem and `brew --prefix`. **Composed into `~/.claude/CLAUDE.md` at install time** — see below. |
-| `macos/config/settings.json` | Model `opus`, `effortLevel: high` (`medium` for `claude-opus-5-5` and `low` for `claude-sonnet-5` and `claude-sonnet-5-5` via `modelSettings`), dark fullscreen TUI, autocompact at 60% of the context window. Deny-rules covering `.env`, `*.pem`, `*.key`, `secrets/`, `appsettings*.json`, `web.config`, `local.settings.json`, plus `git push`. Wires up the hooks and statusline below, and enables the four plugins. |
+| `shared/CLAUDE.core.md` + `macos/config/CLAUDE.append.md` | Global instructions loaded into every session: think before coding, simplicity first, surgical changes, goal-driven execution. Plus the user directives (reporting, decisions, what may change without asking, where notes are saved) and a macOS note about the BSD userland, bash 3.2, the case-insensitive filesystem and `brew --prefix`. **Composed into `~/.claude/CLAUDE.md` at install time** — see below. |
+| `macos/config/settings.json` | Model `opus`, `effortLevel: high` (`medium` for `claude-opus-5-5` and `low` for `claude-sonnet-5` and `claude-sonnet-5-5` via `modelSettings`), dark fullscreen TUI, autocompact at 60% of the context window, idle compaction off, the shell returned to the original working directory after each command. Deny-rules covering `.env`, `*.pem`, `*.key`, `secrets/`, `appsettings*.json`, `web.config`, `local.settings.json`, plus `git push`. Wires up the hooks and statusline below, plus a `SessionStart` hook that re-prints one `CLAUDE.md` rule after each compaction, and enables the four plugins. |
 | `shared/hooks/check_sensitive_files.py` | PreToolUse hook. Hard-blocks Read/Edit/Write on secret-ish files (exits 2), independent of the deny-rules — belt and braces. |
 | `shared/hooks/worktree_guard.py` | PreToolUse hook on Bash. Denies `git worktree add` outside the allowed roots, so worktrees stop landing in the workspace root. |
 | `macos/config/statusline-command.sh` | Statusline: ponytail marker, reasoning effort, then capsule pills for model/context, 5-hour and 7-day rate limits, followed by account email and current git branch. Needs `python3`. |
@@ -75,8 +75,8 @@ Windows overlay replaces both. Promoting the statusline would also ship a stray
 ### Why CLAUDE.md is split
 
 Everything in it is platform-neutral except the closing shell section. Shipping
-the whole file per platform would triplicate the other ~70 lines across Windows,
-WSL and macOS, and they would drift apart. So the file is cut at that heading —
+the whole file per platform would triplicate the rest across Windows,
+WSL and macOS, and the copies would drift apart. So the file is cut at that heading —
 `shared/CLAUDE.core.md` plus `macos/config/CLAUDE.append.md` — and the installer
 joins the two with `cat`, byte for byte.
 

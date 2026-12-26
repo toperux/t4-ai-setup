@@ -90,8 +90,8 @@ WSL and macOS still install Rust, because `cargo` is how `rtk` is built there.
 
 ## What's in the global instructions
 
-`CLAUDE.md` / `copilot-instructions.md` are the same document, and it is short —
-four behavioural rules plus three notes:
+`CLAUDE.md` / `copilot-instructions.md` share four behavioural rules and a few
+notes; the Claude file adds a longer set of working rules:
 
 - **Think before coding** — state assumptions, surface multiple readings rather
   than silently picking one, say so when a simpler approach exists.
@@ -102,7 +102,10 @@ four behavioural rules plus three notes:
   your own change created.
 - **Goal-driven execution** — turn the task into a verifiable goal and state a
   short plan with a check per step.
-- **A reporting preference** — terse, outlined, no sycophancy.
+- **User directives** — terse, outlined reporting, no sycophancy. The Claude
+  file goes further: evidence before claims, an open-items list at the end of
+  finished work, how to ask for decisions, what a go or a correction covers,
+  what may change without asking, and where status, history and notes are saved.
 - **A plugin precedence rule** (Claude only) — where the ponytail plugin
   conflicts with these instructions, the instructions win.
 - **A pointer to `RTK.md`**, so the model knows its shell commands are being

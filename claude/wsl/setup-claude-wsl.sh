@@ -33,7 +33,7 @@ ROUTING_RESOLVED=0
 ROUTING_SOURCE="$SCRIPT_DIR/../optional/model-routing"
 
 # CLAUDE.md is assembled at install time from a platform-neutral core plus a
-# per-platform appendix, so the ~70 shared lines are not duplicated across the
+# per-platform appendix, so the shared lines are not duplicated across the
 # Windows, WSL and macOS overlays. The two halves are a byte cut of the original
 # file, so `cat` reproduces it exactly - no re-encoding, no line-ending changes.
 COMPOSED_OUTPUT="CLAUDE.md"

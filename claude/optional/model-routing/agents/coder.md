@@ -1,6 +1,6 @@
 ---
 name: coder
-description: Implements a planned change or writes tests. Use for any edit larger than one file / ~20 lines.
+description: Implements a planned change or writes tests. Use for code edits larger than one file / ~20 lines.
 model: opus
 effort: high
 ---

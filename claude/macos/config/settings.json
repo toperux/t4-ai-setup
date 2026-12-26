@@ -1,6 +1,7 @@
 {
   "cleanupPeriodDays": 365,
   "env": {
+    "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "1",
     "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
     "DISABLE_TELEMETRY": "1",
     "DISABLE_NON_ESSENTIAL_MODEL_CALLS": "1",
@@ -76,6 +77,17 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'After this compaction, from your CLAUDE.md:'; grep -m1 -F 'A summary is a pointer, not a source' \"__CLAUDE_HOME__/CLAUDE.md\" || echo 'hook: the line was not found in CLAUDE.md'"
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
@@ -133,6 +145,7 @@
   "tui": "fullscreen",
   "theme": "dark",
   "preferredNotifChannel": "terminal_bell",
+  "idleCompaction": false,
   "switchModelsOnFlag": false,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true
