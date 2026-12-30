@@ -95,22 +95,38 @@ if ($null -ne $sevenDay) {
 
 $width = ($pills | ForEach-Object { (Get-PillText $_[0] $_[1]).Length } | Measure-Object -Maximum).Maximum
 $bars = ($pills | ForEach-Object { Get-Pill $_[0] $_[1] $width }) -join " "
-[Console]::Write("$prefix$effort$bars")
+$line = "$prefix$effort$bars"
 
 # session cost
 $cost = $json.cost.total_cost_usd
 if ($null -ne $cost) {
-    [Console]::Write(" ${Esc}[2;38;5;180m`$$(([double]$cost).ToString("F2", [Globalization.CultureInfo]::InvariantCulture))${Esc}[0m")
+    $line += (" ${Esc}[2;38;5;180m`$$(([double]$cost).ToString("F2", [Globalization.CultureInfo]::InvariantCulture))${Esc}[0m")
 }
 
 if ($account) {
-    [Console]::Write(" ${Esc}[2m$($account.Split('@')[0])${Esc}[0m")
+    $line += (" ${Esc}[2m$($account.Split('@')[0])${Esc}[0m")
 }
 
 # git branch (falls back to short SHA on detached HEAD; silent if not a repo)
 $dir = $json.workspace.current_dir
 $branch = (git -C $dir branch --show-current 2>$null)
 if (-not $branch) { $branch = (git -C $dir rev-parse --short HEAD 2>$null) }
-if ($branch) {
-    [Console]::Write(" $BranchGlyph $branch")
+$tail = if ($branch) { " $BranchGlyph $branch" } else { "" }
+
+# folder: the path (home as ~), else its last 3, 2 or 1 segments, the longest that fits;
+# on a second line, with the branch, when not even the name fits on the first.
+# Claude Code gives the width in COLUMNS and cuts a line wider than COLUMNS - 4.
+$path = $dir -replace ('^' + [regex]::Escape($HOME) + '(?=[\\/]|$)'), '~'
+$seg = @($path -split '[\\/]' | Where-Object { $_ })
+$forms = @($path) + @(3..1 | Where-Object { $_ -lt $seg.Count } | ForEach-Object { $seg[(-$_)..-1] -join '\' })
+$max = [int]$env:COLUMNS - 4
+$room = $max - ("$line$tail" -replace "$Esc\[[\d;]*m").Length - 1
+$folder = $forms | Where-Object { $_.Length -le $room } | Select-Object -First 1
+if ($folder) {
+    $line += " ${Esc}[2;38;5;110m$folder${Esc}[0m$tail"
+} else {
+    $folder = $forms | Where-Object { $_.Length -le $max - $tail.Length } | Select-Object -First 1
+    if (-not $folder) { $folder = $forms[-1] }
+    $line += "`n${Esc}[2;38;5;110m$folder${Esc}[0m$tail"
 }
+[Console]::Write($line)

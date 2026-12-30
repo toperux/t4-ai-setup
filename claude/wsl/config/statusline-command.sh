@@ -1,6 +1,6 @@
 #!/bin/bash
 # Claude Code status line — port of the Windows statusline-command.ps1
-# Shows: ponytail marker, cache timer, effort, model/context pill, 5h pill, 7d pill, cost, account, git branch
+# Shows: ponytail marker, cache timer, effort, model/context pill, 5h pill, 7d pill, cost, account, folder, git branch
 # Portable: bash 3.2 (macOS) and bash 5 (Linux/WSL). Needs python3.
 
 input=$(cat)
@@ -12,7 +12,7 @@ BRANCH_GLYPH=$(printf '⎇')  # branch glyph (U+2387)
 # are formatted here so the script needs no GNU date.
 fields=()
 while IFS= read -r _l; do fields+=("$_l"); done < <(printf '%s' "$input" | python3 -c '
-import json, math, re, sys, time
+import json, math, os, re, sys, time
 from datetime import datetime
 try: d = json.load(sys.stdin)
 except Exception: d = {}
@@ -84,6 +84,15 @@ print(" ".join(parts))
 # session cost
 cost = g("cost", "total_cost_usd")
 print("" if cost is None else "%s[2;38;5;180m$%.2f%s[0m" % (E, cost, E))
+
+# folder forms, longest first: the path (home as ~), then its last 3, 2 and 1 segments
+path = g("workspace", "current_dir") or ""
+home = os.path.expanduser("~")
+if path == home or path.startswith(home + "/"):
+    path = "~" + path[len(home):]
+seg = [s for s in path.split("/") if s]
+for f in [path] + ["/".join(seg[-n:]) for n in (3, 2, 1) if n < len(seg)]:
+    if f: print(f)
 ')
 bars="${fields[0]}" dir="${fields[1]}" effort="${fields[2]}" cost="${fields[3]}"
 
@@ -110,6 +119,34 @@ line="$prefix$effort$bars"
 
 branch=$(git -C "${dir:-.}" branch --show-current 2>/dev/null)
 [ -n "$branch" ] || branch=$(git -C "${dir:-.}" rev-parse --short HEAD 2>/dev/null)
-[ -n "$branch" ] && line="$line $BRANCH_GLYPH $branch"
+tail=""
+[ -n "$branch" ] && tail=" $BRANCH_GLYPH $branch"
+
+# folder: the path (home as ~), else its last 3, 2 or 1 segments, the longest that fits;
+# on a second line, with the branch, when not even the name fits on the first.
+# Claude Code gives the width in COLUMNS and cuts a line wider than COLUMNS - 4.
+forms=("${fields[@]:4}")
+shopt -s extglob
+vlen() {  # visible length: colour codes dropped, UTF-8 continuation bytes not counted
+    local LC_ALL=C s=${1//$ESC\[*([0-9;])m/}
+    s=${s//[$'\x80'-$'\xbf']/}
+    printf '%s' "${#s}"
+}
+fit() {  # the first folder form no longer than $1
+    local f
+    for f in "${forms[@]}"; do
+        [ "$(vlen "$f")" -le "$1" ] && { printf '%s' "$f"; return; }
+    done
+}
+max=$(( ${COLUMNS:-0} - 4 ))
+folder=$(fit $(( max - $(vlen "$line$tail") - 1 )))
+if [ -n "$folder" ]; then
+    line="$line ${ESC}[2;38;5;110m$folder${ESC}[0m$tail"
+elif [ ${#forms[@]} -gt 0 ]; then
+    folder=$(fit $(( max - $(vlen "$tail") )))
+    line="$line"$'\n'"${ESC}[2;38;5;110m${folder:-${forms[${#forms[@]}-1]}}${ESC}[0m$tail"
+else
+    line="$line$tail"
+fi
 
 printf '%s' "$line"

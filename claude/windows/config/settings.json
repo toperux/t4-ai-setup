@@ -75,7 +75,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -f graphify-out/graph.json ] && echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"graphify: source changed — run `graphify update .` (AST-only, no API cost) once edits are done to keep the graph current.\"}}' || true"
+            "command": "[ -f graphify-out/graph.json ] && echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"graphify: source changed — when the edits of this task are done, run `graphify update .` in the repo root. Standing instruction: do not ask first (AST-only, no API cost).\"}}' || true"
           }
         ]
       }
