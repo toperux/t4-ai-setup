@@ -59,7 +59,7 @@ merges them, with the overlay winning on a collision.
 | `shared/hooks/command_policy.py` | PreToolUse on Bash. Blocks `git push` and bare `cd`. |
 | `shared/hooks/worktree_guard.py` | PreToolUse on Bash. Denies `git worktree add` outside the allowed roots, so worktrees stop landing in the workspace root or `C:\`. |
 | `shared/hooks/graphify_hint.py` | PreToolUse on Bash/Grep/Glob. Suggests `graphify query` before a text search. |
-| `shared/hooks/graphify_update_notice.py` | PostToolUse on Edit/Write. Reminds you to run `graphify update .` so the graph stays current. |
+| `shared/hooks/graphify_update_notice.py` | PostToolUse on Edit/Write. Tells Copilot to run `graphify update .` once the edits are done, without asking, so the graph stays current. |
 | `windows/config/hooks/copilot-hooks.json` | Registers the five hooks above. Windows-specific: every entry is keyed on `"powershell"`. Hook paths are rendered from `__COPILOT_HOME__` at install time, so `-CopilotDirectory` is honoured. |
 | `windows/config/hooks/rtk.json` | Routes shell commands through `rtk hook copilot`. Also keyed on `"powershell"`. |
 | `windows/setup-copilot-windows.ps1` | The installer. |

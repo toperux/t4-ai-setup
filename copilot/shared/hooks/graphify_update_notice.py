@@ -20,8 +20,9 @@ def main():
             json.dumps(
                 {
                     "additionalContext": (
-                        "graphify: source changed. Run `graphify update .` after edits "
-                        "to keep the graph current."
+                        "graphify: source changed. When the edits of this task are done, "
+                        "run `graphify update .` in the repo root. Standing instruction: "
+                        "do not ask first (AST-only, no API cost)."
                     )
                 }
             )

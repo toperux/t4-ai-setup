@@ -60,7 +60,7 @@ the overlay winning on a collision.
 | `shared/hooks/command_policy.py` | PreToolUse on Bash. Blocks `git push` and bare `cd`. |
 | `shared/hooks/worktree_guard.py` | PreToolUse on Bash. Denies `git worktree add` outside the allowed roots. |
 | `shared/hooks/graphify_hint.py` | PreToolUse on Bash/Grep/Glob. Suggests `graphify query` before a text search. |
-| `shared/hooks/graphify_update_notice.py` | PostToolUse on Edit/Write. Reminds you to run `graphify update .`. |
+| `shared/hooks/graphify_update_notice.py` | PostToolUse on Edit/Write. Tells Copilot to run `graphify update .` once the edits are done, without asking. |
 | `wsl/config/hooks/copilot-hooks.json` | Registers the five hooks above. WSL-specific: every entry is keyed on `"bash"` and calls `python3 "<copilot-dir>/hooks/…"`, rendered from `__COPILOT_HOME__` at install time so `--copilot-dir` is honoured. |
 | `wsl/config/hooks/rtk.json` | Routes shell commands through `rtk hook copilot`, also keyed on `"bash"`. |
 | `wsl/setup-copilot-wsl.sh` | The installer. |
