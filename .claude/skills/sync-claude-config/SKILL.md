@@ -35,7 +35,7 @@ Hard rules:
 
 One menu item = one logical change. It may span hunks or files. `skills/graphify/` is always one item.
 
-**Lands in** ("current overlay" = `claude/<platform>/config` of the platform this runs on):
+**Lands in** ("current overlay" = `claude/<folder>/config` for the platform this runs on: Windows → `windows`, Linux and WSL → `wsl`, macOS → `macos`. `drift.sh` prints `linux` for both Linux and WSL, and `claude/linux/` does not exist):
 
 - Plain file → first root holding that relative path: `optional/model-routing` → current overlay → `shared`.
 - `CLAUDE.md` hunk → by heading:
@@ -53,7 +53,7 @@ One menu item = one logical change. It may span hunks or files. `skills/graphify
   - `claude/wsl/README.md`, `claude/macos/README.md` settings rows
   - `docs/what-it-installs.md` ("The config", "What's in the global instructions")
   - `README.md` and `docs/security.md` (permission posture)
-- Docs are updated together with the change.
+- Docs are updated in the same run as the change, after their new wording is confirmed (Step 4).
 - Copilot counterparts (e.g. `copilot/shared/copilot-instructions.core.md`) are a note only. Apply only if explicitly picked; the Copilot core diverged on purpose.
 
 **Direction** — settle which side is newer before recommending. Primary signal: the repo's history (current, per Step 0).
@@ -79,6 +79,7 @@ One menu item = one logical change. It may span hunks or files. `skills/graphify
 **Flag**:
 
 - *personal / machine* — paths, IDs, account or project data (e.g. `remote.*`, `autoMode`, `CLAUDE_CODE_PLUGIN_DIRS`), state of plugins the repo does not ship
+- *state Claude Code writes itself* — a value a prompt or a slash command saved, not a choice made for the repo (e.g. `skipDangerousModePermissionPrompt`)
 - *loosens a shipped default* — e.g. deny → ask
 - *contradicts a documented stance* — e.g. a README states a different value
 - *not shipped today* — depends on a plugin or file the repo does not install
@@ -121,7 +122,7 @@ Then stop and wait for the reply. Nothing is applied without one, even when ever
 - Surgical `Edit`s on repo files. Never copy a live file over (CRLF, personal values).
   - Exception: `skills/graphify/` is mirrored as a tree, minus `*.bak`. Files the newer version dropped are deleted from the repo too.
 - settings: home path back to `__CLAUDE_HOME__`; same change in the windows / wsl / macos overlays.
-- Update the "Also touches" docs in the same pass.
+- Doc wording (the "Also touches" docs, and a new file's rows below) is new text, not a back-port. After the config edits, show each doc hunk and wait for a confirm before writing it.
 - A picked new file goes under `shared/` (or the current overlay if platform-specific), plus its rows in `claude/README.md` and `docs/what-it-installs.md`.
 - Update `skipped.local.md` (gitignored, one per machine):
   - Every numbered item not taken gets one line: file, key or heading, short value summary, reason, date.

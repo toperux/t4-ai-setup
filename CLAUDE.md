@@ -1,0 +1,4 @@
+# CLAUDE.md
+
+- **A plan is reviewed before I see it** → before asking me to approve a non-trivial plan, have it reviewed by a reader who did not write it (a fresh agent given the plan and the code, not your conclusions), and repeat until a pass finds nothing. Tell each later reviewer what earlier rounds raised, and that "no issues" is a valid answer. Check each finding against the code before folding it in. Fold clear fixes in and report them; bring me only real decisions. Why: on 2026-11-15/16 self-review found little, while independent reviewers found real defects, one a blocker that survived two earlier passes.
+- **A push goes straight to `main`** → when I ask to push, push to `main`: no branch, no pull request. The remote's "Changes must be made through a pull request" notice is expected, because my account is meant to bypass that rule: don't raise it.

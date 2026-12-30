@@ -9,7 +9,7 @@ Take repo changes in `claude/` into `~/.claude`. The mirror of `sync-claude-conf
 
 Hard rules:
 
-- Write to `~/.claude` only. Never to the repo, apart from this skill's own `skipped.local.md` and Step 0's fast-forward (`git pull --ff-only`).
+- Write to `~/.claude` only, and backups to `~/.claude-config-backups/` (Step 4). Never to the repo, apart from this skill's own `skipped.local.md` and Step 0's fast-forward (`git pull --ff-only`).
 - Never run the installer against `~/.claude`: it replaces `settings.json` and `CLAUDE.md` wholesale and drops personal values and live edits.
 - Install nothing: no tools, no plugins. Name the install command instead.
 - Never number, apply or overwrite a personal / machine value.
